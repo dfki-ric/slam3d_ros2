@@ -81,6 +81,7 @@ RosPclSensor::RosPclSensor(const std::string& name, Logger* logger, rclcpp::Node
 	node->declare_parameter(name+".pose_rotation", 0.5);
 	node->declare_parameter(name+".neighbor_radius", 5.0);
 	node->declare_parameter(name+".max_neighbor_links", 1);
+	node->declare_parameter(name+".max_neighbor_height_difference", 0.0);
 	node->declare_parameter(name+".patch_building_range", 0);
 	node->declare_parameter(name+".min_loop_length", 10);
 	node->declare_parameter(name+".link_previous", true);
@@ -116,6 +117,9 @@ RosPclSensor::RosPclSensor(const std::string& name, Logger* logger, rclcpp::Node
 	setNeighborRadius(
 		node->get_parameter(name+".neighbor_radius").as_double(),
 		node->get_parameter(name+".max_neighbor_links").as_int());
+
+	setMaxNeighborHeightDifference(
+		node->get_parameter(name+".max_neighbor_height_difference").as_double());
 
 	setPatchBuildingRange(
 		node->get_parameter(name+".patch_building_range").as_int());
