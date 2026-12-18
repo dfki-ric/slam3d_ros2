@@ -266,6 +266,12 @@ void PointcloudMapper::generateCloud(
 	mGraph->optimize();
 	VertexObjectList vertices = mGraph->getVerticesByType("slam3d::PointCloudMeasurement");
 	PointCloud::Ptr map = mPclSensor->buildMap(vertices);
+	if(map->empty())
+	{
+		// An empty cloud is no map: a reader (the planner) would replace its map with nothing.
+		mLogger->message(WARNING, "No map generated: the graph has no scans yet.");
+		return;
+	}
 	sensor_msgs::msg::PointCloud2 pc2_msg;
 	pcl::toROSMsg(*map, pc2_msg);
 	pc2_msg.header.frame_id = mMapFrame;
