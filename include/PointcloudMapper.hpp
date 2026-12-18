@@ -47,6 +47,7 @@ namespace slam3d
 			std::shared_ptr<std_srvs::srv::Empty::Response> response);
 
 		virtual void addScanToMap(const PointCloud::ConstPtr scan, const Transform& pose) {};
+		virtual void onNewVertex(const VertexObject& v) {};
 
 		Logger* mLogger;
 		Mapper* mMapper;

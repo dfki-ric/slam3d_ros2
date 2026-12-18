@@ -250,6 +250,7 @@ void PointcloudMapper::scanCallback(const sensor_msgs::msg::PointCloud2::SharedP
 			{
 				mGraph->optimize();
 			}
+			onNewVertex(mGraph->getVertex(mPclSensor->getLastVertexId()));
 		}
 		addScanToMap(pc, mPclSensor->getCurrentPose() * laser_pose);
 	}
